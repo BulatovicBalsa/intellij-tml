@@ -5,8 +5,28 @@
     <vendor>bulatovicbalsa</vendor>
 
     <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lsp</depends>
 
     <resource-bundle>messages.MyBundle</resource-bundle>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType
+            name="TML"
+            implementationClass="com.github.bulatovicbalsa.intellijtml.fileType.TmlFileType"
+            fieldName="INSTANCE"
+            description="Typhoon Modeling Language file"
+            defaultExtension="tml"
+            language="TML"
+            extensions="tml"
+        />
+        <!--icon="/icons/tml_icon.png"-->
+
+    </extensions>
+
+    <extensions defaultExtensionNs="com.intellij.platform">
+        <lsp.serverSupportProvider
+                implementation="com.github.bulatovicbalsa.intellijtml.lsp.TmlLspServerSupportProvider"/>
+    </extensions>
 
     <extensions defaultExtensionNs="com.intellij">
         <toolWindow factoryClass="com.github.bulatovicbalsa.intellijtml.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
