@@ -31,8 +31,4 @@
                 implementation="com.github.bulatovicbalsa.intellijtml.lsp.TmlLspServerSupportProvider"/>
     </extensions>
 
-    <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.bulatovicbalsa.intellijtml.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.bulatovicbalsa.intellijtml.startup.MyProjectActivity" />
-    </extensions>
 </idea-plugin>
