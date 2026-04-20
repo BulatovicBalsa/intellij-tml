@@ -1,6 +1,7 @@
 package com.github.bulatovicbalsa.intellijtml.lsp
 
 import com.intellij.execution.configurations.GeneralCommandLine
+import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.platform.lsp.api.LspServer
@@ -15,7 +16,11 @@ class TmlLspServerSupportProvider : LspServerSupportProvider {
         file: VirtualFile,
         serverStarter: LspServerStarter
     ) {
-        if (file.extension == "tml") {
+        if (file.extension != "tml") return
+
+        val isOpenInEditor = FileEditorManager.getInstance(project).isFileOpen(file)
+
+        if (isOpenInEditor) {
             serverStarter.ensureServerStarted(TmlLspServerDescriptor(project))
         }
     }
