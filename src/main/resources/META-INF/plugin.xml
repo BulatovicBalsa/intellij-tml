@@ -5,7 +5,7 @@
     <vendor>bulatovicbalsa</vendor>
 
     <depends>com.intellij.modules.platform</depends>
-    <depends>com.redhat.devtools.lsp4ij</depends>
+    <depends optional="true" config-file="lsp.xml">com.intellij.modules.lsp</depends>
 
     <resource-bundle>messages.MyBundle</resource-bundle>
 
@@ -24,19 +24,6 @@
         <lang.syntaxHighlighterFactory
                 language="TML"
                 implementationClass="com.github.bulatovicbalsa.intellijtml.highlighting.TmlSyntaxHighlighterFactory"/>
-
-        <!-- LSP4IJ: folding range from language server -->
-        <lang.foldingBuilder
-                language="TML"
-                implementationClass="com.redhat.devtools.lsp4ij.features.foldingRange.LSPFoldingRangeBuilder"
-                order="first"/>
-    </extensions>
-
-    <extensions defaultExtensionNs="com.redhat.devtools.lsp4ij">
-        <server id="tml-lsp"
-                name="TML Language Server"
-                factoryClass="com.github.bulatovicbalsa.intellijtml.lsp.TmlLanguageServerFactory"/>
-        <languageMapping language="TML" serverId="tml-lsp"/>
     </extensions>
 
 </idea-plugin>
