@@ -34,7 +34,6 @@ class TmlLspServerDescriptor(project: Project) : ProjectWideLspServerDescriptor(
     override fun createCommandLine(): GeneralCommandLine {
         return GeneralCommandLine(findBundledServer()).apply {
             addParameter("--stdio")
-            withWorkDirectory(project.basePath)
         }
     }
 

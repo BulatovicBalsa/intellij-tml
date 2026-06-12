@@ -21,9 +21,9 @@
         />
         <!--icon="/icons/tml_icon.png"-->
 
-        <lang.syntaxHighlighterFactory
-                language="TML"
-                implementationClass="com.github.bulatovicbalsa.intellijtml.highlighting.TmlSyntaxHighlighterFactory"/>
+<!--        <lang.syntaxHighlighterFactory-->
+<!--                language="TML"-->
+<!--                implementationClass="com.github.bulatovicbalsa.intellijtml.highlighting.TmlSyntaxHighlighterFactory"/>-->
     </extensions>
 
 </idea-plugin>
