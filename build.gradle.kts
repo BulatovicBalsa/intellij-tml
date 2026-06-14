@@ -132,6 +132,12 @@ tasks {
         gradleVersion = providers.gradleProperty("gradleVersion").get()
     }
 
+    prepareSandbox {
+        from("src/main/resources/lsp") {
+            into("${rootProject.name}/lsp")
+        }
+    }
+
     publishPlugin {
         dependsOn(patchChangelog)
     }
