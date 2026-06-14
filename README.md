@@ -1,52 +1,37 @@
-# intellij-tml
+# TML Language Support for IntelliJ IDEA
 
 ![Build](https://github.com/BulatovicBalsa/intellij-tml/workflows/Build/badge.svg)
-[![Version](https://img.shields.io/jetbrains/plugin/v/MARKETPLACE_ID.svg)](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID)
-[![Downloads](https://img.shields.io/jetbrains/plugin/d/MARKETPLACE_ID.svg)](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID)
-
-## Template ToDo list
-- [x] Create a new [IntelliJ Platform Plugin Template][template] project.
-- [ ] Get familiar with the [template documentation][template].
-- [ ] Adjust the [pluginGroup](./gradle.properties) and [pluginName](./gradle.properties), as well as the [id](./src/main/resources/META-INF/plugin.xml) and [sources package](./src/main/kotlin).
-- [ ] Adjust the plugin description in `README` (see [Tips][docs:plugin-description])
-- [ ] Review the [Legal Agreements](https://plugins.jetbrains.com/docs/marketplace/legal-agreements.html?from=IJPluginTemplate).
-- [ ] [Publish a plugin manually](https://plugins.jetbrains.com/docs/intellij/publishing-plugin.html?from=IJPluginTemplate) for the first time.
-- [ ] Set the `MARKETPLACE_ID` in the above README badges. You can obtain it once the plugin is published to JetBrains Marketplace.
-- [ ] Set the [Plugin Signing](https://plugins.jetbrains.com/docs/intellij/plugin-signing.html?from=IJPluginTemplate) related [secrets](https://github.com/JetBrains/intellij-platform-plugin-template#environment-variables).
-- [ ] Set the [Deployment Token](https://plugins.jetbrains.com/docs/marketplace/plugin-upload.html?from=IJPluginTemplate).
-- [ ] Click the <kbd>Watch</kbd> button on the top of the [IntelliJ Platform Plugin Template][template] to be notified about releases containing new features and fixes.
-- [ ] Configure the [CODECOV_TOKEN](https://docs.codecov.com/docs/quick-start) secret for automated test coverage reports on PRs
 
 <!-- Plugin description -->
-This Fancy IntelliJ Platform Plugin is going to be your implementation of the brilliant ideas that you have.
+IntelliJ IDEA plugin that provides language support for **TML (Typhoon Modeling Language)** — a DSL used for defining simulation components in the [Typhoon HIL](https://www.typhoon-hil.com/) toolchain.
 
-This specific section is a source for the [plugin.xml](/src/main/resources/META-INF/plugin.xml) file which will be extracted by the [Gradle](/build.gradle.kts) during the build process.
+Language features are powered by a bundled LSP server (`tml-lsp`) written in Rust.
 
-To keep everything working, do not remove `<!-- ... -->` sections. 
+## Features
+
+- **Syntax highlighting** — semantic token-based coloring for keywords, variables, functions, types, namespaces and constants
+- **Diagnostics** — real-time error reporting for undefined variables, undefined functions, duplicate declarations, empty bodies, and namespace violations
+- **Hover** — type and scope information on hover over variables and function calls
+- **Go to definition** — navigate to variable declarations and function definitions; supports multiple results for overloaded functions
+- **Document highlight** — highlights matching keyword pairs (`fn`/`end`, `if`/`end`, `for`/`end`, etc.)
+- **Code folding** — fold functions, if/elseif/else blocks, for/while loops, and macro constructs
+- **Formatting** — full document formatting and on-type formatting
+- **Code completion** — context-aware snippets for TML constructs
 <!-- Plugin description end -->
 
+## Requirements
+
+- IntelliJ IDEA 2025.2 or later
+
 ## Installation
-
-- Using the IDE built-in plugin system:
-
-  <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>Marketplace</kbd> > <kbd>Search for "intellij-tml"</kbd> >
-  <kbd>Install</kbd>
-
-- Using JetBrains Marketplace:
-
-  Go to [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID) and install it by clicking the <kbd>Install to ...</kbd> button in case your IDE is running.
-
-  You can also download the [latest release](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID/versions) from JetBrains Marketplace and install it manually using
-  <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>⚙️</kbd> > <kbd>Install plugin from disk...</kbd>
 
 - Manually:
 
   Download the [latest release](https://github.com/BulatovicBalsa/intellij-tml/releases/latest) and install it manually using
-  <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>⚙️</kbd> > <kbd>Install plugin from disk...</kbd>
+  <kbd>Settings</kbd> > <kbd>Plugins</kbd> > <kbd>⚙️</kbd> > <kbd>Install plugin from disk...</kbd>
 
+The LSP server binary is bundled inside the plugin — no separate installation is required.
 
----
-Plugin based on the [IntelliJ Platform Plugin Template][template].
+## TML Language
 
-[template]: https://github.com/JetBrains/intellij-platform-plugin-template
-[docs:plugin-description]: https://plugins.jetbrains.com/docs/intellij/plugin-user-experience.html#plugin-description-and-presentation
+TML is the modeling language used to define the behavior of simulation components in Typhoon HIL hardware-in-the-loop simulators. For language documentation, see the [official TML documentation](https://www.typhoon-hil.com/documentation/tml-documentation/).
