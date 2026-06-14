@@ -2,8 +2,7 @@ package com.github.bulatovicbalsa.intellijtml.lsp
 
 import com.intellij.execution.configurations.GeneralCommandLine
 import com.intellij.icons.AllIcons
-import com.intellij.ide.plugins.PluginManagerCore
-import com.intellij.openapi.extensions.PluginId
+import com.intellij.openapi.application.PathManager
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.platform.lsp.api.LspServer
@@ -38,9 +37,8 @@ class TmlLspServerDescriptor(project: Project) : ProjectWideLspServerDescriptor(
     }
 
     private fun findBundledServer(): String {
-        val plugin = PluginManagerCore.getPlugin(PluginId.getId("com.github.bulatovicbalsa.intellijtml"))
-        val pluginPath = plugin?.pluginPath ?: error("Plugin not found")
         val execName = if (System.getProperty("os.name").startsWith("Windows")) "tml_lsp.exe" else "tml_lsp"
-        return pluginPath.resolve("lsp/$execName").toString()
+        val path = PathManager.getPluginsPath()
+        return "$path/intellij-tml/lsp/$execName"
     }
 }
