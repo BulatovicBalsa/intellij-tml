@@ -3,7 +3,6 @@ package com.github.bulatovicbalsa.intellijtml.lsp
 import com.github.bulatovicbalsa.intellijtml.settings.LspVersionManager
 import com.intellij.execution.configurations.GeneralCommandLine
 import com.intellij.icons.AllIcons
-import com.intellij.openapi.application.PathManager
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.platform.lsp.api.LspServer
@@ -32,18 +31,14 @@ class TmlLspServerDescriptor(project: Project) : ProjectWideLspServerDescriptor(
     override fun isSupportedFile(file: VirtualFile) = file.extension == "tml"
 
     override fun createCommandLine(): GeneralCommandLine {
-        return GeneralCommandLine(findServer()).apply {
+        // discoverBundledVersions() runs on startup (TmlLspUpdateChecker), so by the
+        // time a file is opened, activeVersion should already point at a valid binary.
+        LspVersionManager.discoverBundledVersions()
+        val binary = LspVersionManager.activeBinaryPath()
+            ?: error("TML LSP binary not found. Reinstall the plugin or check Settings → Tools → TML Language Server.")
+
+        return GeneralCommandLine(binary.toString()).apply {
             addParameter("--stdio")
         }
-    }
-
-    private fun findServer(): String {
-        // Prefer user-managed version (downloaded via update checker)
-        val managed = LspVersionManager.activeBinaryPath()
-        if (managed != null) return managed.toString()
-
-        // Fallback to bundled binary shipped with the plugin
-        val execName = if (System.getProperty("os.name").startsWith("Windows")) "tml_lsp.exe" else "tml_lsp"
-        return "${PathManager.getPluginsPath()}/intellij-tml/lsp/$execName"
     }
 }

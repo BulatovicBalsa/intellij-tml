@@ -48,6 +48,7 @@ private data class GitHubAsset(
 class TmlLspUpdateChecker : ProjectActivity {
 
     override suspend fun execute(project: Project) {
+        LspVersionManager.discoverBundledVersions()
         ApplicationManager.getApplication().executeOnPooledThread {
             TmlLspUpdateService.checkForUpdates(project, silent = true)
         }
