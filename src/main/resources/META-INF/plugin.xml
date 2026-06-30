@@ -1,7 +1,7 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
     <id>com.github.bulatovicbalsa.intellijtml</id>
-    <name>balsa-tml</name>
+    <name>Balsa-Tml</name>
     <vendor>bulatovicbalsa</vendor>
 
     <depends>com.intellij.modules.platform</depends>
@@ -14,10 +14,29 @@
             name="TML"
             implementationClass="com.github.bulatovicbalsa.intellijtml.fileType.TmlFileType"
             fieldName="INSTANCE"
-            description="Typhoon Modeling Language file"
-            defaultExtension="tml"
             language="TML"
             extensions="tml"
+        />
+
+        <!-- Notification group for update alerts -->
+        <notificationGroup id="TML LSP Updates"
+                           displayType="BALLOON"
+                           isLogByDefault="true" bundle="messages.MyBundle" key="notification.group.tml.lsp.updates"/>
+
+        <!-- Persists active/installed LSP version info -->
+        <applicationService
+            serviceImplementation="com.github.bulatovicbalsa.intellijtml.settings.TmlLspState"/>
+
+        <!-- Settings panel: Settings → Tools → TML Language Server -->
+        <applicationConfigurable
+            parentId="tools"
+            instance="com.github.bulatovicbalsa.intellijtml.settings.TmlLspConfigurable"
+            id="com.github.bulatovicbalsa.intellijtml.settings.TmlLspConfigurable"
+            displayName="TML Language Server"/>
+
+        <!-- Check for LSP updates on IDE startup -->
+        <postStartupActivity
+            implementation="com.github.bulatovicbalsa.intellijtml.update.TmlLspUpdateChecker"
         />
     </extensions>
 

@@ -1,5 +1,6 @@
 package com.github.bulatovicbalsa.intellijtml.lsp
 
+import com.github.bulatovicbalsa.intellijtml.settings.LspVersionManager
 import com.intellij.execution.configurations.GeneralCommandLine
 import com.intellij.icons.AllIcons
 import com.intellij.openapi.application.PathManager
@@ -31,14 +32,18 @@ class TmlLspServerDescriptor(project: Project) : ProjectWideLspServerDescriptor(
     override fun isSupportedFile(file: VirtualFile) = file.extension == "tml"
 
     override fun createCommandLine(): GeneralCommandLine {
-        return GeneralCommandLine(findBundledServer()).apply {
+        return GeneralCommandLine(findServer()).apply {
             addParameter("--stdio")
         }
     }
 
-    private fun findBundledServer(): String {
+    private fun findServer(): String {
+        // Prefer user-managed version (downloaded via update checker)
+        val managed = LspVersionManager.activeBinaryPath()
+        if (managed != null) return managed.toString()
+
+        // Fallback to bundled binary shipped with the plugin
         val execName = if (System.getProperty("os.name").startsWith("Windows")) "tml_lsp.exe" else "tml_lsp"
-        val path = PathManager.getPluginsPath()
-        return "$path/intellij-tml/lsp/$execName"
+        return "${PathManager.getPluginsPath()}/intellij-tml/lsp/$execName"
     }
 }
