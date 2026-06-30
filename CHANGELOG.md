@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.0.3] - 2026-06-30
+
 ### Added
 
 - LSP server version management: download, switch between, and remove installed `tml-lsp` versions from Settings → Tools → TML Language Server
@@ -32,5 +34,6 @@
 - Code completion with context-aware snippets
 - workspace/semanticTokens/refresh support for newly opened files
 
-[Unreleased]: https://github.com/BulatovicBalsa/intellij-tml/compare/0.0.2...HEAD
+[Unreleased]: https://github.com/BulatovicBalsa/intellij-tml/compare/0.0.3...HEAD
+[0.0.3]: https://github.com/BulatovicBalsa/intellij-tml/compare/0.0.2...0.0.3
 [0.0.2]: https://github.com/BulatovicBalsa/intellij-tml/commits/0.0.2
